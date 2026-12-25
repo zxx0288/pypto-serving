@@ -1,0 +1,16 @@
+diff --git a/pypto_serving/model/deepseek_v41/dspark_resources.py b/pypto_serving/model/deepseek_v41/dspark_resources.py
+--- a/pypto_serving/model/deepseek_v41/dspark_resources.py
++++ b/pypto_serving/model/deepseek_v41/dspark_resources.py
+@@ -31,9 +31,9 @@
+ from .topology import SAMPLING_EPS
+
+
+-# The 64-row graph accommodates 10 six-row requests or 16 four-row requests.
+-DSPARK_MAX_BATCH_PER_DP = 10 if DSPARK_SPECULATIVE_TOKENS == 5 else 16
+-DSPARK_PADDED_ROWS = 64
++# The K5 graph has sixteen local request slots (96 target rows).
++DSPARK_MAX_BATCH_PER_DP = 16
++DSPARK_PADDED_ROWS = 96 if DSPARK_SPECULATIVE_TOKENS == 5 else 64
+ DSPARK_TARGET_ROWS = DSPARK_MAX_BATCH_PER_DP * DSPARK_ROWS_PER_REQUEST
+ DSPARK_MAIN_HIDDEN_SIZE = 15360
+ DSPARK_HIDDEN_SIZE = 5120
